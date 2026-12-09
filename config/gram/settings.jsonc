@@ -1,0 +1,128 @@
+// Gram settings
+//
+// For information on how to configure Gram, see the Gram
+// documentation: gram://docs/configuring-gram
+//
+// To see all of Gram's default settings without changing your
+// custom settings, run `gram: open default settings` from the
+// command palette (cmd-shift-p / ctrl-shift-p)
+{
+  "terminal": {
+    "font_size": 13.4,
+    "font_family": "FantasqueSansM Nerd Font",
+    "line_height": {
+      "custom": 1.04
+    },
+    "max_scroll_history_lines": 5000
+  },
+  "node": {
+    "npm_path": "npm"
+  },
+  "base_keymap": "VSCode",
+  "search": {
+    "button": true,
+    "include_ignored": true
+  },
+  "multi_cursor_modifier": "cmd_or_ctrl",
+  "use_smartcase_search": true,
+  "sticky_scroll": {
+    "enabled": true
+  },
+  "smooth_scroll": {
+    "enabled": true
+  },
+  "scroll_sensitivity": 0.48,
+  "vertical_scroll_margin": 2.0,
+  "gutter": {
+    "folds": true
+  },
+  "minimap": {
+    "show": "always",
+    "thumb": "always"
+  },
+  "unstable.ui_density": "compact",
+  "project_panel": {
+    "dock": "left",
+    "indent_size": 10,
+    "file_icons": true,
+    "entry_spacing": "standard",
+    "default_width": 120,
+    "auto_fold_dirs": true
+  },
+  "outline_panel": {
+    "scrollbar": {
+      "show": "auto"
+    },
+    "dock": "right",
+    "default_width": 220,
+    "indent_size": 16,
+    "buffer_font_size": 10,
+    "ui_font_sizel": 10,
+  },
+  "cursor_blink": true,
+  "use_system_window_tabs": true,
+  "use_system_path_prompts": false,
+  "buffer_font_family": "FantasqueSansM Nerd Font Mono",
+  "buffer_font_features": {
+    "calt": false
+  },
+  "colorize_brackets": true,
+  "auto_indent_on_paste": false,
+  "linked_edits": true,
+  "show_whitespaces": "selection",
+  "ensure_final_newline_on_save": true,
+  "indent_guides": {
+    "enabled": true
+  },
+  "wrap_guides": [80],
+  "tab_size": 2,
+  "helix_mode": true,
+  "vim": {
+    "cursor_shape": { "normal": "hollow" },
+    "default_mode": "normal",
+    "custom_digraphs": {},
+    "toggle_relative_line_numbers": true,
+    "use_smartcase_find": true,
+    "use_system_clipboard": "never"
+  },
+  "ui_font_size": 14,
+  "ui_font_family": "SF Pro Display",
+  "buffer_font_size": 13.3,
+  "theme": {
+    "mode": "system",
+    "light": "Tuesday",
+    "dark": "Thursday"
+  },
+  "theme_overrides": {
+    "Base16 Tomorrow": {
+      "accents": ["#63d47b", "#b0cdc8", "#7fc9ee", "#8cca99", "#74e0d2", "#8abeb7"],
+    }
+  },
+  "git_panel": {
+    "dock": "left"
+  },
+  "file_finder": {
+    "file_icons": true
+  },
+  "icon_theme": "Catppuccin Mocha",
+  "file_types": {
+    "ignore": [".gcloudignore"],
+    "javascript": ["*.flow"],
+    "gitattributes": ["attributes"],
+    "viml": [".vimrc.after", ".vimrc.before"],
+    "toml": ["pdm.lock"],
+    "yylex": ["*.yy"],
+    "troff": ["*.tmac"],
+    "jsonc": [".nycrc", "*.sublime-keymap", "*.sublime-menu", "*.sublime-settings", "tslint.json"],
+    "hocon": [".ogl", "oglrc"],
+    "json": [".huskyrc", ".mjmlconfig", "*.json.suggested", "*.tsbuildinfo"],
+    "markdown": ["*.prompt"],
+    "gitignore": [".browserslistrc"],
+    "gitconfig": ["gitconfig"],
+    "jq": ["*.yq"],
+    "yaml": [".snyk", ".taprc"],
+    "dotjs": ["*.def", "*.jst"],
+    "html": ["*.html"],
+    "sql": ["*.psql"]
+  },
+}
