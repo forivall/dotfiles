@@ -5,14 +5,14 @@ tap "bendews/tap"
 tap "brevity1swos/tap"
 tap "brimdata/tap"
 tap "browsh-org/browsh"
-tap "bysiber/cleardisk"
+tap "bysiber/cleardisk", trusted: { casks: ["cleardisk"] }
 tap "charmbracelet/tap", trusted: true
 tap "clintmod/formulas"
 tap "elastic/tap"
 tap "eth-p/software"
 tap "evilsocket/gptop", "https://github.com/evilsocket/gptop"
 tap "floatpane/matcha"
-tap "getgrit/tap"
+tap "getgrit/tap", trusted: true
 tap "gohyuhan/gitti"
 tap "graelo/tap"
 tap "gromgit/fuse"
@@ -32,10 +32,10 @@ tap "microsoft/git"
 tap "mikhailai/misc"
 tap "modem-dev/tap"
 tap "mongodb/brew"
-tap "ngrok/ngrok"
-tap "osx-cross/arm"
-tap "osx-cross/avr"
-tap "qmk/qmk"
+tap "ngrok/ngrok", trusted: true
+tap "osx-cross/arm", trusted: { formulae: ["arm-none-eabi-binutils", "arm-none-eabi-gcc@8"] }
+tap "osx-cross/avr", trusted: { formulae: ["avr-binutils"] }
+tap "qmk/qmk", trusted: { formulae: ["hid_bootloader_cli", "mdloader"] }
 tap "skardyy/mcat", "https://github.com/Skardyy/homebrew-mcat", trusted: true
 tap "smudge/smudge"
 tap "teamookla/speedtest"
@@ -43,7 +43,7 @@ tap "ten0s/brew-cache", trusted: { commands: ["cache"] }
 tap "trisreed/python2"
 tap "unhappychoice/tap"
 tap "valkyrie00/bbrew", "https://github.com/Valkyrie00/homebrew-bbrew"
-tap "vladkens/tap"
+tap "vladkens/tap", trusted: { formulae: ["macmon"] }
 # Run your GitHub Actions locally
 brew "act"
 # Extremely Fast Compression algorithm
@@ -301,7 +301,7 @@ brew "pyqt"
 # Highly caffeinated git GUI
 brew "git-cola"
 # Syntax-highlighting pager for git and diff output
-brew "git-delta", args: ["HEAD"]
+brew "git-delta"
 # Interpreted, interactive, object-oriented programming language
 brew "python@3.13"
 # Quickly rewrite git repository history
@@ -450,6 +450,8 @@ brew "lua-language-server"
 brew "macchina"
 # Keep your Mac's application settings in sync
 brew "mackup"
+# Sudoless performance monitoring for Apple Silicon processors
+brew "macmon"
 # Securely transfers data between computers
 brew "magic-wormhole"
 # Convert nroff man pages to HTML
@@ -462,6 +464,8 @@ brew "markdown-oxide"
 brew "marked"
 # Markdown renderer in the terminal written in rust
 brew "md-tui"
+# GitHub-style terminal Markdown viewer with big headings, diagrams, and math
+brew "mddog"
 # Terminal e-mail client and e-mail client library
 brew "meli"
 # Syntax-aware git merge driver
@@ -721,7 +725,7 @@ brew "zsh"
 # Additional completion definitions for zsh
 brew "zsh-completions"
 # Tree-sitter based AST difftool to get meaningful semantic diffs
-brew "afnanenayet/tap/diffsitter"
+brew "afnanenayet/tap/diffsitter", trusted: true
 # Glow-like Markdown CLI with Mermaid diagrams (iTerm2/Kitty inline images + PDF)
 brew "atani/tap/glowm", trusted: true
 # CLI for Apple Passwords (also known as iCloud Keychain)
@@ -739,8 +743,8 @@ brew "clintmod/formulas/macprefs"
 # GPU/Accelerator monitor TUI — like nvtop but for Apple Silicon and more
 brew "evilsocket/gptop/gptop"
 # A beautiful and functional email client for your terminal.
-brew "floatpane/matcha/matcha"
-# GritQL is a query language for searching
+brew "floatpane/matcha/matcha", trusted: true
+# GritQL is a query language for searching, linting, and modifying code
 brew "getgrit/tap/grit"
 # Power Usage Monitor for Apple Silicon
 brew "graelo/tap/pumas"
@@ -749,23 +753,25 @@ brew "hashicorp/tap/terraform"
 # Custom GPG pinentry program for macOS that allows using Touch ID for fetching the password from
 # the macOS keychain.
 brew "jorgelbg/tap/pinentry-touchid"
+# Lokalise CLI v2
+brew "lokalise/cli-2/lokalise2", trusted: true
 # Command-line secrets manager powered by macOS Keychains
-brew "loteoo/formulas/ks"
+brew "loteoo/formulas/ks", trusted: true
 # Terminal Unicode Explorer
-brew "lusingander/tap/sauva"
+brew "lusingander/tap/sauva", trusted: true
 # Provides 'lsusb' tool for getting detailed info about USB devices
-brew "mikhailai/misc/usbutils"
+brew "mikhailai/misc/usbutils", trusted: true
 # Desktop-inspired terminal diff viewer for agent-authored changesets
-brew "modem-dev/tap/hunk"
+brew "modem-dev/tap/hunk", trusted: true
 # High-performance, schema-free, document-oriented database
 brew "mongodb/brew/mongodb-community"
 # GNU compiler collection for AVR 8-bit and 32-bit Microcontrollers
-brew "osx-cross/avr/avr-gcc@8"
+brew "osx-cross/avr/avr-gcc@8", trusted: true
 # Quantum Mechanical Keyboard (QMK) Firmware
-brew "qmk/qmk/qmk"
+brew "qmk/qmk/qmk", trusted: true
 # a powerfull extended cat command, to cat all the things you couldn't before
 brew "skardyy/mcat/mcat"
-# A CLI for configuring 'Night Shift' on macOS 🌕🌖🌗🌘🌑
+# A CLI for configuring 'Night Shift' on macOS & Linux 🌕🌖🌗🌘🌑
 brew "smudge/smudge/nightlight", trusted: true
 # Ookla Speedtest
 brew "teamookla/speedtest/speedtest", trusted: true
@@ -819,36 +825,69 @@ cask "elgato-stream-deck"
 cask "filemonitor"
 # Web browser
 cask "firefox"
+# Manages environments across the software lifecycle
+cask "flox"
+# Sans serif designed for children learning to read and write
 cask "font-abeezee"
+# Monospaced typeface for Latin, Greek and Cyrillic
 cask "font-anonymous-pro"
+# Display typeface combining Latin blackletter and Arabic Kufic forms
 cask "font-blaka"
+# Handwriting-inspired monospaced typeface for code
 cask "font-fantasque-sans-mono"
+# Fantasque Sans Mono patched with Nerd Fonts developer icons
 cask "font-fantasque-sans-mono-nerd-font"
+# Monospaced coding typeface with ligatures for programming operators
 cask "font-fira-code"
+# Fira Code patched with Nerd Fonts developer icons
 cask "font-fira-code-nerd-font"
+# Geist Mono patched with Nerd Fonts developer icons
 cask "font-geist-mono-nerd-font"
+# Rounded sans serif typeface for Kannada and Latin
 cask "font-hubballi"
+# Type family for source code designed by David Jonathan Ross
 cask "font-input"
+# Sans serif designed for interface text on screens
 cask "font-inter"
+# Monospaced typeface for Latin, Greek and Cyrillic
 cask "font-iosevka-charon"
+# Monospaced typeface for Latin, Greek and Cyrillic
 cask "font-iosevka-charon-mono"
+# Iosevka patched with Nerd Fonts developer icons
 cask "font-iosevka-nerd-font"
+# Monospaced coding typeface with Recursive Mono letterforms
 cask "font-iosevka-ss17"
+# Monospaced coding face with a tall lowercase and programming ligatures
 cask "font-jetbrains-mono"
+# JetBrains Mono patched with Nerd Fonts developer icons
 cask "font-jetbrains-mono-nerd-font"
+# Humanist sans serif typeface for Devanagari and Latin
 cask "font-khula"
+# Squarish sans serif typeface for Latin, Greek and Cyrillic
 cask "font-play"
+# Geometric sans serif typeface for Devanagari and Latin
 cask "font-poppins"
+# Humanist sans serif typeface with variable weight and slant
 cask "font-recursive"
+# Monospaced coding fonts from the Recursive type family
 cask "font-recursive-code"
+# Grotesque sans serif typeface with variable weight
 cask "font-rethink-sans"
+# Neo-grotesque sans serif typeface for Latin, Greek and Cyrillic
 cask "font-roboto"
+# Monospaced typeface for Latin, Greek and Cyrillic
 cask "font-roboto-mono"
+# Roboto Mono patched with Nerd Fonts developer icons
 cask "font-roboto-mono-nerd-font"
+# Compact San Francisco system typeface for watchOS
 cask "font-sf-compact"
+# Monospaced San Francisco typeface for code and terminals
 cask "font-sf-mono"
+# SF Mono with Powerline status line symbols
 cask "font-sf-mono-for-powerline"
+# San Francisco system typeface for Apple platforms
 cask "font-sf-pro"
+# Neo-grotesque sans serif typeface for Devanagari and Latin
 cask "font-yantramanav"
 # Re-enable the font smoothing controls
 cask "fontsmoothingadjuster"
@@ -876,8 +915,12 @@ cask "gitfiend"
 cask "github"
 # Git interface focused on visual interaction
 cask "gitup-app"
+# A fast, cross-platform build tool inspired by Make, designed for modern workflows.
+cask "go-task/tap/go-task", trusted: true
 # Tools to protect your files
 cask "gpg-suite-no-mail"
+# Code editor focused on stability, without AI, subscriptions, or telemetry
+cask "gram"
 # Graphically shows disk usage within a file system
 cask "grandperspective"
 # Desktop automation application
@@ -963,6 +1006,8 @@ cask "qr-journal"
 # Control your tools with a few keystrokes
 cask "raycast"
 cask "remarkable"
+# Terminal multiplexer with persistent sessions
+cask "rex-app"
 # Hardware-accelerated GPU terminal emulator
 cask "rio"
 cask "robo-3t"
@@ -1006,6 +1051,7 @@ cask "vial"
 cask "visual-studio-code"
 # Multimedia player
 cask "vlc"
+# Companion app for importing and organising notes from Wacom smartpads
 cask "wacom-inkspace"
 # Resources for Wacom tablets
 cask "wacom-tablet"

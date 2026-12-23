@@ -1,6 +1,6 @@
-####################                                                                                                                                                     
+####################
 #Example Config
-#################### 
+####################
 
 # Seed is used to get a random color. We usually use the color from
 # git log --graph itself but sometimes a color isn't provided so
@@ -10,22 +10,22 @@ seed=4
 # The graph/line style: "squared" "dual" "heavy" "default" (or "rounded")
 style=rounded
 
-# This fixes some column sizes. 
-#unlimited-fields=false 
-#subject.width=60
-#author.width=15
-#date.width=15
+# This fixes some column sizes.
+unlimited-fields=false
+subject.width=60
+author.width=15
+date.width=15
 
 # Field colors
-#subject.color=15
-#author.color=66
-#date.color=237
+subject.color=15
+author.color=66
+date.color=237
 
 # Hide consecutive date and author
 hide-consecutive=true
 
 # Align commit messages
-#align-messages=false
+align-messages=false
 
 # Number of columns to give up aligning commits
 # When graph is too wide it can get hard to read commits
@@ -41,6 +41,6 @@ hide-consecutive=true
 #icon.local="⌨  "
 #icon.head="✓"
 
-# Customize commit bullet 
+# Customize commit bullet
 #icon.commit.bullet="◦"
 #icon.commit.childless="◦"

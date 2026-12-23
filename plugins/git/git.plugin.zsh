@@ -42,7 +42,9 @@ alias deltui='delta --tui'
 
 # alias ga='git add'
 alias gap='git addp'
+alias gau='git addu'
 alias gam='git amend'
+alias gdu='git diffu'
 
 # alias gcb='git checkout -b'
 alias gcm='git commit'
@@ -275,6 +277,7 @@ function git() { # also put these in git-aliases for autocomplete
           --right-arrow) ;&
           --syntax-theme=*) ;&
           --tabs) ;&
+          --true-color=*) ;&
           --true-color) ;&
           --max-line-distance) ;&
           --word-diff) ;&

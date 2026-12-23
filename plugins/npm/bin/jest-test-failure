@@ -3,7 +3,7 @@
 'use strict';
 
 /*
- * jest-test-failure <file> <line> <next|prev>
+ * jest-test-failure <file> <line> <current|next|prev>
  *
  * Reads .jest-watch-output.json (the JSON output of a jest --json run) in the
  * current directory and prints the failure that is closest to <line> in <file>,
@@ -19,9 +19,10 @@ const fs = require('fs');
 const path = require('path');
 
 const args = process.argv.slice(2);
+const directions = /** @type {const} */ (['current', 'next', 'prev']);
 
 if (args.length !== 4) {
-	console.error('Usage: jest-test-failure <file> <line> <next|prev> <show|go>');
+	console.error(`Usage: jest-test-failure <file> <line> <${directions.join('|')}> <show|go>`);
 	process.exit(1);
 }
 
@@ -34,18 +35,27 @@ if (!Number.isInteger(cursorLine)) {
 	console.error(`jest-test-failure: invalid line "${lineArg}"`);
 	process.exit(1);
 }
-if (direction !== 'next' && direction !== 'prev') {
+/**
+ * @template {string} const T
+ * @param {string} value
+ * @param {string} name
+ * @param {readonly T[]} opts
+ * @returns {asserts value is T}
+ */
+const validateOpt = (value, name, opts) => {
+  if (opts.includes(value)) {
+    return;
+  }
+  const head = opts.map((opt) => `"${opt}"`);
+  const tail = head.pop();
+  const desc = (head.length ? head.join(', ') + ' or ' : '') + tail;
 	console.error(
-		`jest-test-failure: direction must be "next" or "prev", got "${direction}"`,
+		`jest-test-failure: ${name} must be ${desc}, got "${value}"`,
 	);
 	process.exit(1);
 }
-if (action !== 'show' && action !== 'go') {
-	console.error(
-		`jest-test-failure: direction must be "next" or "prev", got "${action}"`,
-	);
-	process.exit(1);
-}
+validateOpt(direction, 'direction', directions);
+validateOpt(action, 'action', ['show', 'go']);
 
 const DATA_FILE = '.jest-watch-output.json';
 
@@ -59,6 +69,15 @@ try {
 
 const FRAME_RE = /([^\s()]+\.(?:[jt]sx?|cjs|mjs)):(\d+):\d+/;
 
+/**
+ * @typedef Failure
+ * @property {string} file
+ * @property {number} line
+ * @property {string} title
+ * @property {string} message
+ */
+
+/** @type {Failure[]} */
 const failures = [];
 function gatherFailures(assertion, fileBase = testFileBase) {
 	for (const message of assertion.failureMessages || []) {
@@ -102,9 +121,11 @@ processFile: if (ourFileIndex >= 0) {
 	}
 }
 let best = null;
-if (direction === 'next') {
+if (direction !== 'prev') {
+  /** @type {(f: Failure) => boolean} */
+  const filter = direction === 'next' ? (f) => f.line > cursorLine : (f) => f.line >= cursorLine;
 	const candidates = failures
-		.filter((f) => f.line > cursorLine)
+		.filter(filter)
 		.sort((a, b) => a.line - b.line);
 	best = candidates[0] ?? null;
 } else {

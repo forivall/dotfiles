@@ -341,8 +341,11 @@
       "space y": "editor::Copy",
       "space p": "editor::Paste",
       "space shift+p": "editor::Paste",
-      "space z": "journal::NewJournalEntry"
-    }
+      "space z": "journal::NewJournalEntry",
+      "space shift-g": "debug_panel::ToggleFocus",
+      // "space e": ["pane::RevealInProjectPanel", "project_panel::ToggleFocus"]
+      "space e": ["workspace::SendKeystrokes", "cmd-shift-\\ ctrl-0"],
+    },
   },
   {
     "context": "Editor && vim_mode == visual",

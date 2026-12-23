@@ -70,6 +70,7 @@
 	diffc = diff --cached
 	diffd = -c core.pager=deltaw diff
 	diffu = "-c core.pager=\"delta --tui\" diff"
+	duff = "-c core.pager=\"delta --tui\" diff"
 	diffd-2way = -c core.pager=deltaw diff-2way
 	diffdh = "!(printf \"❖ diff %s\n\" \"$*\" && git diff \"$@\") | deltaw --commit-regex=\"^❖ \" --commit-style=yellow && :"
 	difft = -c diff.external=difft diff
@@ -80,7 +81,7 @@
 	dc = diff --cached
 
 	diffcd = -c core.pager=deltaw diff --cached
-	diffud = "-c core.pager=\"delta --tui\" diff --cached"
+	diffcu = "-c core.pager=\"delta --tui\" diff --cached"
 	showd = -c core.pager=deltaw show
 	showt = -c diff.external=difft show
 	showu = "-c core.pager=\"delta --tui\" show"
@@ -92,7 +93,7 @@
 	lc = "!f() { git log --pretty=oneline --abbrev-commit --decorate --graph ${1:-HEAD} $(git branch --format=\"%(objectname:short)\" --all --contains ${1:-HEAD}) --max-count=$(git config log.defaultLimit) ${@:2}; }; f"
 	lr = log --pretty=oneline --abbrev-commit --decorate --reverse
 	lm = log --pretty=oneline --abbrev-commit --decorate --graph --simplify-by-decoration --tags
-	lp = "!git log --pretty=oneline --abbrev-commit --decorate --graph HEAD $(git rev-parse --symbolic --glob=\"$(git rev-parse --symbolic-full-name)*\")"
+	lp = "!git log --pretty=oneline --abbrev-commit --decorate --graph HEAD $(git rev-parse --symbolic --glob=\"$(git rev-parse --symbolic-full-name HEAD)*\")"
 	lu = logu --pretty=oneline --abbrev-commit --decorate --graph
 	lup = "!git log --pretty=oneline --abbrev-commit --decorate --graph HEAD @{u} $(git rev-parse --symbolic --glob=\"$(git rev-parse --symbolic-full-name @{u})*\")"
 	lus = log --pretty=oneline --abbrev-commit --decorate --graph --simplify-by-decoration HEAD @{u}

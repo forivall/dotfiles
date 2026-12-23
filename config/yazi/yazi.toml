@@ -32,4 +32,20 @@ play = [
 	{ run = 'mpv --force-window %*', orphan = true, for = "windows" },
 	{ run = '''mediainfo "$1"; echo "Press enter to exit"; read _''', block = true, desc = "Show media info", for = "unix" },
 ]
+mddog = [{ run = "mdd %s", block = true, desc = "mddog", for = "unix" }]
 
+
+[plugin]
+prepend_previewers = [
+  { url = "*.md", run = "mddog" },
+  { url = "*.markdown", run = "mddog" },
+]
+[preview]
+max_width = 4000
+max_height = 4000
+
+[open]
+prepend_rules = [
+  { url = "*.md", use = ["mddog", "edit"] },
+  { url = "*.markdown", use = ["mddog", "edit"] },
+]

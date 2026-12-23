@@ -1,8 +1,20 @@
 #!/usr/bin/env zsh
-node --experimental-repl-await -r ts-node/register $@ -i -e "
+args=()
+nodb=false
+port=undefined
+for arg in "$@"; do
+  if [[ $port == true ]]; then port=$arg
+  elif [[ $arg == '--port' ]]; then port=true
+  elif [[ $arg == '--nodb' ]]; then nodb=true
+  else
+    args+=("$arg")
+  fi
+done
+
+node --experimental-repl-await -r tsx "${args[@]}" -i -e "
 var fs = require('fs');
 var path = require('path');
-process.stdout.write('\rLoading...');
+process.stdout.write('\rLoading...\r');
 var __configDir = process.cwd();
 {
   let prev;
@@ -15,7 +27,6 @@ if (__configDir !== process.cwd()) {
   process.env.NODE_CONFIG_DIR = path.join(__configDir, 'config');
   console.log('NODE_CONFIG_DIR=' + process.env.NODE_CONFIG_DIR);
 }
-console.log('Starting mongo memory server and connecting. please wait.');
 var { MongoMemoryServer } = require('mongodb-memory-server');
 var mongoose = require('mongoose');
 function ObjectId(...args) { return new mongoose.Types.ObjectId(...args)}
@@ -27,6 +38,21 @@ ObjectId.prototype = mongoose.Types.Decimal128.prototype;
 var mongod;
 var db;
 MongoMemoryServer.create().then(async (it) => {
+if ($nodb) {
+  console.log('Loaded variables: mongoose, mongod');
+  process.stdout.write('> ');
+} else {
+tenantName = 'repl';
+console.log('\rStarting mongo memory server and connecting...');
+var { MongoMemoryServer } = require('mongodb-memory-server');
+var { mongodbMemoryServerOptions } = require(__configDir + '/jest-mongodb-config');
+MongoMemoryServer.create({
+  ...mongodbMemoryServerOptions,
+  instance: {
+    ...mongodbMemoryServerOptions.instance,
+    port: $port || mongodbMemoryServerOptions.instance.port
+  }
+}).then(async (it) => {
   mongod = it;
   const connected = await mongoose.connect(mongod.getUri(), {
     dbName: 'admin',
@@ -37,4 +63,5 @@ MongoMemoryServer.create().then(async (it) => {
   console.log('Loaded variables: mongoose, mongod, db');
   process.stdout.write('> ');
 });
+}
 "
