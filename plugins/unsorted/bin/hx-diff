@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+BASE=$1
+shift
+HELIX_GIT_HEAD="$(git merge-base "$BASE" HEAD)" exec hx $(git diff --name-only "${BASE}...HEAD")

@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+# local f=$(mktemp --suffix=.json)
+# npx nx graph --file=$f > /dev/null
+# cat $f
+NX_DAEMON=false node -e "var dk = require('@nx/devkit');
+dk.createProjectGraphAsync().then(dk.createProjectFileMapUsingProjectGraph).then(JSON.stringify).then(console.log)"
+
